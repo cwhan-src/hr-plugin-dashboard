@@ -1,0 +1,20 @@
+{
+  "version": "0.1.0",
+  "note": "대시보드 표시 설정. 점수·등급 규칙은 여기서 바꾸지 않는다(hr-risk rules.json 소관).",
+  "trend_months": 12,
+  "min_group_size": 5,
+  "memo_statuses": ["미확인", "확인 중", "완료", "보류"],
+  "colors": {
+    "bg": "#161616",
+    "panel": "#1f1f1f",
+    "border": "#2e2e2e",
+    "text": "#e4e4e4",
+    "muted": "#9a9a9a",
+    "상": "#e5604f",
+    "중": "#e0a83a",
+    "하": "#6f8f7a",
+    "별도": "#7a7a7a",
+    "heat": "#e5604f",
+    "accent": "#8fb3d9"
+  }
+}

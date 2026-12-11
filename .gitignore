@@ -1,0 +1,15 @@
+# 인사 데이터·분석 결과는 올리지 않는다
+*.xlsx
+*.xls
+*.csv
+
+# 실행 중 생기는 파일
+output/
+memo_salt.txt
+__pycache__/
+*.pyc
+
+# 기타
+*.zip
+.DS_Store
+Thumbs.db
