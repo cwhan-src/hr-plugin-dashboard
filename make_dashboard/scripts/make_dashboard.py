@@ -451,7 +451,7 @@ def main():
     limits += [v for v in reasons.values()]
 
     base = {
-        "asOf": str(T), "ruleVersion": guide.get("규칙 버전", "-"), "generated": dt.datetime.now().strftime("%Y-%m-%d %H:%M"),
+        "asOf": str(T), "ruleVersion": guide.get("규칙 버전", "-"), "generated": hashlib.sha256(open(a.result, "rb").read()).hexdigest()[:12],  # 결과 파일 지문: 내용이 같으면 같은 값
         "resultFile": os.path.basename(a.result), "sourceFile": os.path.basename(a.source) if a.source else None,
         "meaning": guide.get("점수의 의미", ""), "policy": guide.get("사용 원칙", ""),
         "threeLines": [re.sub(r"^\d\)\s*", "", x) for x in guide.get("3줄 요약", "").split("\n") if x.strip()],

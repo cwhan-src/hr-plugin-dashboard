@@ -13,3 +13,11 @@
 /plugin marketplace add C:\dev\thecircle\hr-plugin
 /plugin install hr-plugin@hr-team
 ```
+
+## 재현성 검사
+
+합성 데이터로 hr-risk → make_dashboard 전체를 처음부터 3번 실행해, 결과 엑셀·요약·매핑·대시보드 2개가 바이트 단위로 같은지 확인합니다. `--gap 61`을 주면 실행 사이에 분이 바뀝니다. 다른 PC에서 대시보드까지 같게 만들려면 `make_dashboard/config/memo_salt.txt`를 같은 파일로 맞춥니다.
+
+```
+python tests/check_repro.py --gap 61
+```

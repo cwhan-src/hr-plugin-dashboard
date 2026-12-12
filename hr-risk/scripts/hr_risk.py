@@ -9,6 +9,7 @@
 """
 import argparse
 import datetime as dt
+import hashlib
 import json
 import math
 import os
@@ -757,8 +758,10 @@ def main():
     G, (cut_h, cut_m) = assign_grades(S, eligible, cfg)
 
     # 가명키: 점수 내림차순 순번. 사번/이름은 결과에 쓰지 않는다.
+    # 동점자는 (기준일, 사번) 해시 순: 같은 입력이면 매번 같은 키, 사번 순서는 드러나지 않는다.
+    # (hash()는 프로세스마다 값이 달라 실행할 때마다 가명키가 바뀌었다.)
     order = sorted([e for e in emps if not emps[e]["excluded"]],
-                   key=lambda e: (-(S.get(e) or -1), random.Random(hash(e) % 9973).random()))
+                   key=lambda e: (-(S.get(e) or -1), hashlib.sha256(f"{T}|{e}".encode()).hexdigest()))
     keys = {e: f"R-{i+1:03d}" for i, e in enumerate(order)}
 
     def grade_of(e):
@@ -897,7 +900,7 @@ def main():
            "- 상관관계 기반의 상대 순위이며 퇴사 확률·인과를 뜻하지 않습니다. 퇴사 사유(이직·개인 사정)는 데이터에 없습니다.",
            "- 팀 규모가 작아 월별 변동이 큽니다. 5명 미만 팀은 등급을 매기지 않았습니다.",
            f"- 데이터 품질 이슈 {sum(1 for q in quality if isinstance(q[1], int) and q[1] > 0)}건은 엑셀 `데이터_품질` 시트를 확인하세요.",
-           "", f"_규칙 버전 {cfg['version']} · 생성 {dt.date.today()}_", ""]
+           "", f"_규칙 버전 {cfg['version']} · 기준일 {T}_", ""]
     with open(md_path, "w", encoding="utf-8") as fh:
         fh.write("\n".join(md))
 

@@ -142,7 +142,7 @@ const LETTER = n => n == null ? "—" : ["", "D", "C", "B", "A", "S"][Math.max(1
 // ---------------- 헤더
 $("title").innerHTML = "HR 퇴직 위험 대시보드" + (HR ? '<span class="scope hr">HR 전용 · 외부 공유 금지</span>' : '<span class="scope share">조직장 공유 가능 · 조직 단위 정보만</span>');
 $("meta").innerHTML = "분석 기준일 <b>" + esc(D.asOf) + "</b> · 규칙 버전 " + esc(D.ruleVersion) + "<br>결과 파일 " + esc(D.resultFile) +
-  (D.sourceFile ? " · 원본 " + esc(D.sourceFile) : " · 원본 미제공") + " · 생성 " + esc(D.generated);
+  (D.sourceFile ? " · 원본 " + esc(D.sourceFile) : " · 원본 미제공") + " · 결과 지문 " + esc(D.generated);
 if (D.banner && D.banner.level !== "ok") {
   $("banner").innerHTML = '<div class="banner ' + D.banner.level + '"><b>' + (D.banner.level === "fail" ? "⚠ 참고용 결과" : "ⓘ 사후 검증 전") + '</b><span>' + esc(D.banner.text) + '</span></div>';
 }
@@ -273,6 +273,7 @@ function cmpCell(v, avg, unit, riskDir, dp, show) {
   }
   return '<td class="cmp"><b>' + esc(s) + "</b>" + arrow + '<span class="avg">전사 ' + (avg == null ? "—" : (unit === "rating" ? LETTER(avg) + " (" + fmt(avg, 2) + ")" : fmt(avg, dp) + unit)) + "</span></td>";
 }
+let showAllPeople = false; // 직원 표: 점수 순 위 10명만 먼저, 나머지는 펼치기
 function renderPeople(rows) {
   if (!HR) { $("people").innerHTML = reasonBox("개인별 목록과 HR 메모는 HR 전용 파일(dashboard.html)에만 있습니다. 공유본에는 개인 단위 정보가 포함되지 않습니다."); return; }
   const R = D.reasons || {}, A = D.avg || {};
@@ -291,7 +292,8 @@ function renderPeople(rows) {
     th("score", "확인 우선순위 점수<br><span style='font-weight:400;color:#9a9a9a'>(확률 아님)</span>", "num") + th("gc", "등급") +
     th("ot", "연장근로<br><span style='font-weight:400;color:#9a9a9a'>최근 3개월 월평균</span>") + th("rating", "최근 확정 평가") + th("raise", "최근 정기인상률") +
     "<th>판단 근거</th><th>권장 조치</th><th>담당자</th><th>확인 상태</th>" + th("next", "차기 확인일") + "</tr></thead><tbody>";
-  sorted.forEach(p => {
+  const shown = showAllPeople ? sorted : sorted.slice(0, 10);
+  shown.forEach(p => {
     const m = p.m || {}, me = MEMO[p.mk] || {};
     const od = me.next && me.next < today && statusOf(p) !== "완료";
     h += '<tr><td class="nw">' + esc(p.k) + '</td><td class="nw">' + (p.nm ? esc(p.nm) : '<span title="' + esc(R.names || "") + '">—</span>') + '</td><td class="nw">' + (p.id4 ? esc(p.id4) : "—") + "</td>" +
@@ -308,7 +310,9 @@ function renderPeople(rows) {
   });
   if (!sorted.length) h += '<tr><td colspan="15" style="text-align:center;color:#9a9a9a;padding:20px">필터 조건에 맞는 직원이 없습니다.</td></tr>';
   h += "</tbody></table></div>";
+  if (sorted.length > 10) h += '<button id="peopleMore" style="margin-top:8px">' + (showAllPeople ? "위 10명만 보기" : "나머지 " + (sorted.length - 10) + "명 펼치기") + "</button>";
   $("people").innerHTML = h;
+  if ($("peopleMore")) $("peopleMore").onclick = () => { showAllPeople = !showAllPeople; renderPeople(filtered()); };
   $("people").querySelectorAll("th.sort").forEach(el => el.onclick = () => {
     const k = el.dataset.k; if (sortSt.key === k) sortSt.dir *= -1; else { sortSt.key = k; sortSt.dir = (k === "k" || k === "team" || k === "next") ? 1 : -1; } renderPeople(filtered());
   });

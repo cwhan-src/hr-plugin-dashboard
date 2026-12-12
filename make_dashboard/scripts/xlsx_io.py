@@ -89,6 +89,9 @@ def _width(v):
 def write_workbook(path, sheets):
     """sheets: [(시트명, [헤더...], [[값...]...])]. 숫자는 숫자 셀, 나머지는 문자열 셀."""
     z = zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED)
+    put = z.writestr
+    # 고정 타임스탬프: 같은 내용이면 같은 바이트(실행 시각이 zip에 박히지 않게)
+    z.writestr = lambda name, data: put(zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0)), data, zipfile.ZIP_DEFLATED)
     n = len(sheets)
     ct = ['<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
           '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">',
