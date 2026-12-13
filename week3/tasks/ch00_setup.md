@@ -27,6 +27,6 @@ python3 week3/grader/demo.py 를 실행해서 나온 결과를 그대로 보여�
 
 ## 서브에이전트 확인
 ```
-.claude/agents 폴더의 서브에이전트 3개(hr-analyst, dashboard-builder, hr-reviewer)를 지금 이 세션에서 쓸 수 있는지 확인해줘.
+.claude/agents 폴더의 서브에이전트 3개(attrition-risk-analyst, risk-dashboard-builder, team-rules-reviewer)를 지금 이 세션에서 쓸 수 있는지 확인해줘.
 세 개의 description, tools, model 을 표로 보여줘. 파일은 고치지 마.
 ```

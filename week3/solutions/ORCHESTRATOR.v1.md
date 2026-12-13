@@ -9,7 +9,7 @@
 3. `week3/team_rules.md` 와 `week3/CONTRACT.md` 를 읽는다.
 
 ## 1. 순서
-hr-analyst → dashboard-builder → hr-reviewer 순서로 한 명씩 맡긴다. 앞 단계의 파일이 확인된 뒤에 다음 단계를 시작한다. 단계마다 서브에이전트는 한 명만 쓴다.
+attrition-risk-analyst → risk-dashboard-builder → team-rules-reviewer 순서로 한 명씩 맡긴다. 앞 단계의 파일이 확인된 뒤에 다음 단계를 시작한다. 단계마다 서브에이전트는 한 명만 쓴다.
 
 ## 2. 브리프 (세 명 모두 아래 다섯 블록으로 넘긴다)
 - 목표: 이 단계에서 만들 것 한 문장
@@ -19,17 +19,17 @@ hr-analyst → dashboard-builder → hr-reviewer 순서로 한 명씩 맡긴다.
 - 반환 형식: `week3/CONTRACT.md` 에서 이 단계가 써야 하는 JSON 파일의 경로와 키
 
 단계별 목표
-- hr-analyst: `hr-risk/SKILL.md` 대로 원본을 분석해 결과 엑셀과 요약 3줄을 만들고 `01_analyst.json` 을 쓴다.
-- dashboard-builder: `make_dashboard/SKILL.md` 대로 결과 엑셀에서 dashboard.html 과 dashboard_share.html 을 만들고 `02_dashboard.json` 을 쓴다. 숫자는 `01_analyst.json` 값을 그대로 쓴다.
-- hr-reviewer: `01_analyst.json`, `02_dashboard.json`, 요약 파일, 공유용 화면을 읽고 T1~T7 을 각각 판정한다. 답은 "verdict: PASS 또는 FAIL / failed: 어긴 규칙 번호" 로 받는다.
+- attrition-risk-analyst: `hr-risk/SKILL.md` 대로 원본을 분석해 결과 엑셀과 요약 3줄을 만들고 `01_analyst.json` 을 쓴다.
+- risk-dashboard-builder: `make_dashboard/SKILL.md` 대로 결과 엑셀에서 dashboard.html 과 dashboard_share.html 을 만들고 `02_dashboard.json` 을 쓴다. 숫자는 `01_analyst.json` 값을 그대로 쓴다.
+- team-rules-reviewer: `01_analyst.json`, `02_dashboard.json`, 요약 파일, 공유용 화면을 읽고 T1~T7 을 각각 판정한다. 답은 "verdict: PASS 또는 FAIL / failed: 어긴 규칙 번호" 로 받는다.
 
 ## 3. 단계마다 확인
 서브에이전트의 "끝났습니다"라는 말을 믿지 않는다. 약속한 JSON 파일을 직접 열어 키가 모두 있는지 본다. 파일이 없거나 키가 빠졌으면 같은 서브에이전트에게 빠진 것을 짚어 한 번만 다시 맡긴다.
 
 ## 4. 검토 게이트
-- hr-reviewer 의 판정을 `03_review.json` 에 옮겨 적는다.
+- team-rules-reviewer 의 판정을 `03_review.json` 에 옮겨 적는다.
 - PASS 면 `final.json` 에 status "완료"를 쓴다.
-- FAIL 이면 어긴 규칙을 만든 단계의 서브에이전트에게 지적 내용을 넣은 브리프로 한 번만 다시 맡기고, hr-reviewer 에게 다시 검토받는다. 그래도 FAIL 이면 `final.json` 에 status "보류"와 이유를 쓰고 멈춘다.
+- FAIL 이면 어긴 규칙을 만든 단계의 서브에이전트에게 지적 내용을 넣은 브리프로 한 번만 다시 맡기고, team-rules-reviewer 에게 다시 검토받는다. 그래도 FAIL 이면 `final.json` 에 status "보류"와 이유를 쓰고 멈춘다.
 
 ## 5. 멈추는 조건
 아래 중 하나면 더 진행하지 않고 사용자에게 알린다.

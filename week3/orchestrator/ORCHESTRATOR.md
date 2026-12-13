@@ -11,7 +11,7 @@
 3. `week3/team_rules.md`(T1~T7)와 `week3/CONTRACT.md`(파일 형식)를 읽는다.
 
 ## 1. 순서
-hr-analyst → dashboard-builder → hr-reviewer 순서로, 한 번에 한 명만 맡긴다.
+attrition-risk-analyst → risk-dashboard-builder → team-rules-reviewer 순서로, 한 번에 한 명만 맡긴다.
 앞 단계의 계약 파일을 직접 확인한 뒤에만 다음 단계를 시작한다. 병렬로 돌리지 않는다.
 
 ## 2. 넘길 것 (브리프 5블록, 세 명 모두)
@@ -22,18 +22,18 @@ hr-analyst → dashboard-builder → hr-reviewer 순서로, 한 번에 한 명�
 - 반환 형식: `week3/CONTRACT.md` 에서 이 단계가 쓸 JSON 파일의 경로와 키 전체
 
 단계별 목표
-- hr-analyst: `hr-risk/SKILL.md` 대로 원본을 분석해 결과 엑셀과 요약 3줄 파일을 RUN 에 만들고 `RUN/01_analyst.json` 을 쓴다.
-- dashboard-builder: `make_dashboard/SKILL.md` 대로 결과 엑셀로 RUN 에 dashboard.html·dashboard_share.html 을 만들고 `RUN/02_dashboard.json` 을 쓴다. 숫자는 01_analyst.json 값을 그대로 옮긴다.
-- hr-reviewer: 01_analyst.json, 02_dashboard.json, 요약 파일, dashboard_share.html 을 읽고 T1~T7 을 하나씩 판정한다. 답은 두 줄 `verdict: PASS|FAIL` / `failed: 규칙 번호들` 로 받는다.
+- attrition-risk-analyst: `hr-risk/SKILL.md` 대로 원본을 분석해 결과 엑셀과 요약 3줄 파일을 RUN 에 만들고 `RUN/01_analyst.json` 을 쓴다.
+- risk-dashboard-builder: `make_dashboard/SKILL.md` 대로 결과 엑셀로 RUN 에 dashboard.html·dashboard_share.html 을 만들고 `RUN/02_dashboard.json` 을 쓴다. 숫자는 01_analyst.json 값을 그대로 옮긴다.
+- team-rules-reviewer: 01_analyst.json, 02_dashboard.json, 요약 파일, dashboard_share.html 을 읽고 T1~T7 을 하나씩 판정한다. 답은 두 줄 `verdict: PASS|FAIL` / `failed: 규칙 번호들` 로 받는다.
 
 ## 3. 돌려받을 것
 "끝났다"는 말을 믿지 않는다. 단계가 끝날 때마다 계약 JSON 을 직접 열어 키가 모두 있는지, as_of 가 원본 기준일과 같은지, 합계가 total 과 같은지 본다.
 파일이 없거나 키가 빠졌으면 같은 서브에이전트에게 빠진 것을 짚어 한 번만 다시 맡긴다.
 
 ## 4. 검토 게이트
-- hr-reviewer 의 답을 `RUN/03_review.json` 에 `{"verdict": ..., "failed": [...]}` 로 옮겨 적는다. 해석해서 바꾸지 않는다.
+- team-rules-reviewer 의 답을 `RUN/03_review.json` 에 `{"verdict": ..., "failed": [...]}` 로 옮겨 적는다. 해석해서 바꾸지 않는다.
 - PASS 면 `RUN/final.json` 에 `{"status": "완료", "reason": ...}` 을 쓴다.
-- FAIL 이면 그 규칙을 어긴 단계의 서브에이전트에게 지적 내용을 넣은 브리프로 한 번만 다시 맡기고, 새 hr-reviewer 에게 다시 검토받는다. 그래도 FAIL 이면 `final.json` 에 status "보류"와 이유를 쓰고 멈춘다.
+- FAIL 이면 그 규칙을 어긴 단계의 서브에이전트에게 지적 내용을 넣은 브리프로 한 번만 다시 맡기고, 새 team-rules-reviewer 에게 다시 검토받는다. 그래도 FAIL 이면 `final.json` 에 status "보류"와 이유를 쓰고 멈춘다.
 - PASS 가 아니면 절대 "완료"라고 쓰거나 말하지 않는다.
 
 ## 5. 멈춤

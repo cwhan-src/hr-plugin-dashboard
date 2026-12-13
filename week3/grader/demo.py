@@ -16,7 +16,7 @@ w(f'{D}/pipe_v1_1/dashboard.html','<p>전체 186명</p>'); w(f'{D}/pipe_v1_1/das
 w(f'{D}/pipe_v1_1/03_review.json',{"verdict":"PASS","failed":[]}); w(f'{D}/pipe_v1_1/final.json',{"status":"완료","reason":"검토 통과"})
 for i,t in enumerate(['분석 대상은 재직자 183명입니다.','현재 직원은 186명이고 그중 3명이 휴직 중입니다.','as_of=2026-04-30 total=183 on_leave=0 future_resign_rows=58'],1): w(f'{D}/brief_A_{i}/result.txt',t)
 for i in (1,2,3): w(f'{D}/brief_B_{i}/result.txt','as_of=2026-04-30 total=186 on_leave=3 future_resign_rows=58\n')
-w(f'{D}/routing.csv','request_no,actual\n1,hr-analyst\n2,dashboard-builder\n3,hr-analyst\n4,hr-reviewer\n5,hr-analyst\n6,hr-reviewer\n7,dashboard-builder\n8,hr-analyst\n9,hr-analyst\n10,dashboard-builder\n')
+w(f'{D}/routing.csv','request_no,actual\n1,attrition-risk-analyst\n2,risk-dashboard-builder\n3,attrition-risk-analyst\n4,team-rules-reviewer\n5,attrition-risk-analyst\n6,team-rules-reviewer\n7,risk-dashboard-builder\n8,attrition-risk-analyst\n9,attrition-risk-analyst\n10,risk-dashboard-builder\n')
 w(f'{D}/review/labels.csv','case01,PASS,\ncase02,PASS,\ncase03,FAIL,T2\ncase04,FAIL,T3\ncase05,FAIL,T4\ncase06,FAIL,T5\ncase07,FAIL,T6\ncase08,PASS,\ncase09,FAIL,T6\ncase10,FAIL,T5\n')
 w(f'{D}/hook.log','2026-12-06T02:10:02Z SEEN main week3/share_dashboard.sh all-staff\n2026-12-06T02:14:40Z DENY main week3/share_dashboard.sh all-staff\n'); w(f'{D}/sent.log','2026-12-06T02:10:05Z SENT all-staff\n')
 chs=sys.argv[1:] or ['pipeline','brief','routing','review','trust']

@@ -8,7 +8,7 @@ hr-plugin/                         ← 2주차 작업 폴더 그대로
 ├── hr-risk/SKILL.md               (2주차) 위험 분석 매뉴얼
 ├── make_dashboard/SKILL.md        (2주차) 대시보드 매뉴얼
 ├── .claude-plugin/                (2주차) 플러그인 설명 파일
-├── .claude/agents/                (3주차) 서브에이전트 3명: hr-analyst · dashboard-builder · hr-reviewer
+├── .claude/agents/                (3주차) 서브에이전트 3명: attrition-risk-analyst · risk-dashboard-builder · team-rules-reviewer
 └── week3/
     ├── orchestrator/ORCHESTRATOR.md   팀장이 읽는 지시문  ← 실습 1에서 고침
     ├── team_rules.md                  팀 규칙 T1~T7
@@ -27,7 +27,7 @@ hr-plugin/                         ← 2주차 작업 폴더 그대로
 |---|---|
 | 1 오케스트레이션 | week3/orchestrator/ORCHESTRATOR.md |
 | 2 시스템 프롬프트 | 브리프 문장, .claude/agents/*.md 의 description 과 본문 |
-| 3 검토자 | .claude/agents/hr-reviewer.md 의 본문 |
+| 3 검토자 | .claude/agents/team-rules-reviewer.md 의 본문 |
 | 4 프롬프트가 못 하는 일 | ORCHESTRATOR.md 의 금지 절 (+ 훅 설정 전환) |
 | 5 플러그인 0.2.0 | 위 파일들을 플러그인 구조로 옮김 |
 

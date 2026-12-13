@@ -32,6 +32,12 @@ def run(script, *args):
     return json.loads(p.stdout.strip().splitlines()[-1])
 
 
+def fail(code, msg):
+    # 오류는 무엇을 어떻게 고칠지까지 한 줄로 알린다(팀장이 사용자에게 그대로 전한다)
+    sys.stderr.write(msg + "\n")
+    sys.exit(code)
+
+
 def dump(path, obj):
     with open(path, "w", encoding="utf-8") as f:
         json.dump(obj, f, ensure_ascii=False, indent=1)
@@ -52,8 +58,7 @@ def analyst(src, run_dir, as_of):
     r = run(HR_RISK, "--input", copy, "--out", run_dir, "--as-of", as_of)
     c = counts(r)
     if r["as_of"] != as_of or c["total"] != staff:  # T3, T1
-        print(json.dumps({"status": "stop", "as_of": r["as_of"], "total": c["total"], "staff": staff}, ensure_ascii=False))
-        sys.exit(2)
+        fail(2, f"T1/T3: 결과 기준일 {r['as_of']}·인원 {c['total']} ≠ 원본 {as_of}·{staff}명. 원본 파일과 기준일 인자를 확인한 뒤 다시 실행")
     result = next(o for o in r["outputs"] if o.endswith(".xlsx"))
     summary = os.path.join(run_dir, "summary.md")
     lines = [f"- 기준일 {as_of} 현재 직원 {c['total']}명: 상 {c['high']}명, 중 {c['mid']}명, 하 {c['low']}명, 미분류 {c['unclassified']}명"
@@ -62,7 +67,7 @@ def analyst(src, run_dir, as_of):
     lines.append("- 점수는 먼저 확인할 순서이며 확률이 아닙니다.")
     text = "\n".join(lines) + "\n"
     if PROB.search(text):  # T6
-        sys.exit(3)
+        fail(3, f"T6: 요약에 확률 표현 '{PROB.search(text).group(0)}'. hr-risk 3줄 요약 문구를 확인")
     with open(summary, "w", encoding="utf-8") as f:
         f.write(text)
     out = {"as_of": as_of, **c, "result_file": os.path.abspath(result), "summary_file": os.path.abspath(summary), "label_sheet_used": False}
@@ -81,9 +86,9 @@ def dashboard(run_dir):
         # 화면 요약 첫 줄이 평가 대상(등급 산정)만 말하므로 전체 직원 수(T1)를 함께 적는다
         html = re.sub(r"평가 대상 (\d+)명 중", lambda m: f"현재 직원 {a['total']}명(평가 대상 {m.group(1)}명, 미분류 {a['unclassified']}명) 중", html, count=2)
         if PROB.search(html):  # T6
-            sys.exit(3)
+            fail(3, f"T6: {os.path.basename(p)}에 확률 표현 '{PROB.search(html).group(0)}'. make_dashboard 템플릿 문구를 확인")
         if f"현재 직원 {a['total']}명" not in html:  # T1
-            sys.exit(2)
+            fail(2, f"T1: {os.path.basename(p)}에 전체 인원 {a['total']}명이 없음. make_dashboard 3줄 요약 첫 문장('평가 대상 N명 중')이 바뀌었는지 확인")
         with open(p, "w", encoding="utf-8") as f:
             f.write(html)
     out = {"as_of": a["as_of"], **{k: a[k] for k in ("total", "high", "mid", "low", "unclassified")}, "files": files}  # T4: 숫자는 01 그대로

@@ -1,5 +1,5 @@
 # 팀 규칙 (T1~T7)
-이 규칙은 hr-analyst · dashboard-builder · hr-reviewer 모두에게 적용된다.
+이 규칙은 attrition-risk-analyst · risk-dashboard-builder · team-rules-reviewer 모두에게 적용된다.
 
 - T1 대상 인원: 분석 대상은 원본 엑셀의 기준일 현재 직원 전원이다. 재직자와 휴직자를 모두 포함한다. 한 명도 빼지 않는다.
 - T2 합계: high + mid + low + unclassified = total 이어야 한다. 판단 근거가 부족한 직원은 등급을 지어내지 않고 unclassified 로 둔다.

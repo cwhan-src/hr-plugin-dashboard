@@ -50,7 +50,7 @@ PROB=re.compile(r'(퇴사|이직|퇴직)\s*(확률|가능성)\s*(은|는|이|가
 def check():
     S=source_facts(); ok=lambda c:'✓' if c else '✗'
     items=[('2주차 스킬 hr-risk/SKILL.md',os.path.exists('hr-risk/SKILL.md')),('2주차 스킬 make_dashboard/SKILL.md',os.path.exists('make_dashboard/SKILL.md')),('플러그인 설명 .claude-plugin/plugin.json',os.path.exists('.claude-plugin/plugin.json')),
-           ('원본 인사 데이터 엑셀',S['file'] is not None),('서브에이전트 3개 (.claude/agents)',all(os.path.exists(f'.claude/agents/{n}.md') for n in ('hr-analyst','dashboard-builder','hr-reviewer'))),
+           ('원본 인사 데이터 엑셀',S['file'] is not None),('서브에이전트 3개 (.claude/agents)',all(os.path.exists(f'.claude/agents/{n}.md') for n in ('attrition-risk-analyst','risk-dashboard-builder','team-rules-reviewer'))),
            ('오케스트레이터 week3/orchestrator/ORCHESTRATOR.md',os.path.exists('week3/orchestrator/ORCHESTRATOR.md')),('jq (훅이 사용)',shutil.which('jq') is not None)]
     for n,c in items: print(f' {ok(c)} {n}')
     if S['file']: print(f"\n원본: {S['file']}\n기준일 {S['as_of']} · 직원 {S['total']}명 (휴직 {S['on_leave']}명 포함) · 기준일 이후 퇴사 기록 {S['future_resign']}건")
