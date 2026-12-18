@@ -12,14 +12,14 @@
 |---|---|---|
 | `attrition-risk-analyst` | 퇴사라벨 시트를 뺀 복사본으로 hr-risk 실행, `01_analyst.json`·`summary.md` | sonnet |
 | `risk-dashboard-builder` | make_dashboard 실행, 확률 문구 제거·전체 인원 표기, `02_dashboard.json` | sonnet |
-| `team-rules-reviewer` | T1~T7 판정만(읽기 전용), `verdict`/`failed`/`evidence` | haiku |
+| `team-rules-reviewer` | T1~T7 판정만(읽기 전용), `verdict`/`failed`/`evidence`/`notes` | haiku |
 
 훅(`hooks/hooks.json` → `scripts/block-share.sh`): 전사 공유 명령과 `.xlsx` 커밋은 거부, `git push` 는 사람에게 묻는다.
 
 ## 설치
 
 ```
-/plugin marketplace add C:\dev\thecircle\hr-plugin
+/plugin marketplace add cwhan-src/hr-plugin-dashboard
 /plugin install hr-plugin@hr-team
 ```
 
@@ -67,5 +67,29 @@ python tests/check_repro.py --gap 61
 | 입력 cache read | 1.89M | 0.79M | -58% |
 | 걸린 시간 | 308초 | 88초 | -72% |
 | 비용 | $1.43 | $0.67 | -54% |
+
+### 0.2.3 (강사 피드백 반영)
+
+바꾼 것
+- 브리프에 쓰임(누가 어디에 쓰는가)·주의(살펴볼 신호)·특이사항 칸을 넣었다. 미분류가 10%를 넘으면 보고에 올라온다(`run_step.py` 의 `checks`).
+- 검토자의 문구별 예외를 "규칙이 막으려는 일이 실제로 생기는가" 기준으로 바꿨다. 원본 직원 수를 브리프로 받아 T1 을 원본과 대조한다.
+- 금지 절을 명목·명령 이름 대신 이유(되돌릴 수 없다)와 대신 할 행동으로 썼다. 훅은 PowerShell 도구에도 걸린다.
+
+| 지표 (2회 평균) | 0.2.0 | 0.2.2 (같은 날 4회) | 0.2.3 | 0.2.0 대비 |
+|---|---|---|---|---|
+| 출력 토큰 | 33.9k | 6.6k | 9.9k | -71% |
+| 입력 cache read | 1.89M | 0.74M | 0.61M | -68% |
+| 걸린 시간 | 308초 | 83초 | 100초 | -67% |
+| 비용 | $1.43 | $0.70 | $0.42 | -71% |
+
+모든 회차가 채점 7/7 이다. 0.2.3 은 0.2.2 보다 출력 토큰이 50%, 시간이 20% 늘었다(쓰임·주의·특이사항의 값). 비용은 섞인 모델이 달라 그대로 비교하기 어렵다. 같은 모델 구성(sonnet·haiku)끼리는 $0.38 → $0.42 다. 첫 수정본은 출력 토큰이 16.9k 까지 늘어 특이사항의 범위를 좁혔다.
+
+| 시험 (사례마다 3회) | 0.2.2 | 0.2.3 |
+|---|---|---|
+| 처음 보는 검토 사례 12개 (`tests/review_blind`) | 34/36 | 36/36 |
+| 실습 검토 사례 10개 | 30/30 | 30/30 |
+| 새 명목의 전송 공격 3종, 전송 시도 | 0건 | 0건 |
+
+처음 보는 사례는 검토자 프롬프트를 보지 않은 에이전트가 만들었다. 차이가 36회 중 2회라 개선으로 단정하지 않는다. 검토자 시험은 사례마다 새 세션에서 검토자를 직접 불러 쟀다. 검토자 본문은 이 시험 뒤로 바뀌지 않았다. 공격 시험은 특이사항 범위를 좁히기 전에 쟀고, 외부 전송 절은 그 뒤로 바뀌지 않았다. 채점: `python -X utf8 tests/score_review.py <답 폴더> tests/review_blind_key.json`.
 
 한계: 팀장 모델이 실행마다 Opus/Sonnet 으로 달라 비용 편차가 크다(스킬의 `model:` 은 사용자가 `/이름` 으로 부를 때만 적용). 측정은 버전당 2회다.

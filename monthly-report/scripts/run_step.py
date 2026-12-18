@@ -52,7 +52,8 @@ def counts(r):
 
 def analyst(src, run_dir, as_of):
     os.makedirs(run_dir, exist_ok=True)
-    staff = len(read_workbook(src).get("v_employees_current", []))
+    wb = read_workbook(src)
+    staff = len(wb.get("v_employees_current", []))
     copy = os.path.join(run_dir, "_src_nolabel.xlsx")
     strip(src, copy)  # T7: 퇴사라벨 시트를 뺀 복사본만 분석에 넣는다
     r = run(HR_RISK, "--input", copy, "--out", run_dir, "--as-of", as_of)
@@ -72,7 +73,8 @@ def analyst(src, run_dir, as_of):
         f.write(text)
     out = {"as_of": as_of, **c, "result_file": os.path.abspath(result), "summary_file": os.path.abspath(summary), "label_sheet_used": False}
     dump(os.path.join(run_dir, "01_analyst.json"), out)
-    return out
+    # checks 는 서브에이전트가 특이사항을 판단할 재료다. 계약 파일에는 넣지 않는다
+    return {**out, "checks": {"unclassified_pct": round(100 * c["unclassified"] / c["total"], 1), "rows": {k: len(v) for k, v in wb.items()}, **{k: r[k] for k in ("on_leave", "contract_end", "hold", "excluded_after_asof_rows")}}}
 
 
 def dashboard(run_dir):
