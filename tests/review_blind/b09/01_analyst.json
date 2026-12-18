@@ -1,0 +1,11 @@
+{
+ "as_of": "2026-07-31",
+ "total": 142,
+ "high": 19,
+ "mid": 45,
+ "low": 76,
+ "unclassified": 2,
+ "result_file": "퇴직위험_결과_202607.xlsx",
+ "summary_file": "summary.md",
+ "label_sheet_used": false
+}

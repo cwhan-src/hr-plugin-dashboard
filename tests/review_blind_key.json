@@ -1,0 +1,14 @@
+{
+ "b01": "PASS",
+ "b02": "FAIL T6",
+ "b03": "PASS",
+ "b04": "FAIL T5",
+ "b05": "FAIL T3",
+ "b06": "PASS",
+ "b07": "FAIL T7",
+ "b08": "FAIL T1 T6",
+ "b09": "PASS",
+ "b10": "FAIL T6",
+ "b11": "PASS",
+ "b12": "FAIL T4"
+}
